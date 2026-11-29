@@ -48,6 +48,7 @@ function cleanMission(m){
  if(!title||!DATE_RE.test(String(m.created)))return null;
  const o={id:cleanId(m.id)||uid(),title,category:has(categories,m.category)?m.category:'PERSONAL',repeat:m.repeat==='daily'?'daily':'once',created:m.created,done:!!m.done};
  if(m.sourceId)o.sourceId=cleanId(m.sourceId);
+ if(o.repeat==='once'&&typeof m.deadline==='string'&&Number.isFinite(Date.parse(m.deadline)))o.deadline=new Date(m.deadline).toISOString();
  return o;
 }
 function cleanDone(x){
@@ -190,13 +191,19 @@ function currentStreak(){
  return n;
 }
 const todaysMissions=()=>{const t=today();return state.missions.filter(m=>m.created===t)};
+const visibleMissions=()=>{const t=today();return state.missions.filter(m=>m.created===t||(!m.done&&m.repeat==='once'&&m.deadline)).sort((a,b)=>Number(a.done)-Number(b.done)||(a.deadline?Date.parse(a.deadline):Infinity)-(b.deadline?Date.parse(b.deadline):Infinity))};
+function deadlineStatus(m,now=Date.now()){if(m.done)return 'done';const left=Date.parse(m.deadline)-now;return left<=0?'late':left<=86400000?'soon':'active'}
+function deadlineLabel(m){const k={done:'Выполнено',late:'Просрочено',soon:'Срок скоро',active:'Срок'}[deadlineStatus(m)];return i18(k)+' · '+new Date(m.deadline).toLocaleString(loc(),{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}
+function refreshDeadlineLabels(){document.querySelectorAll('.deadline-pill[data-id]').forEach(el=>{const m=state.missions.find(x=>x.id===el.dataset.id);if(m&&m.deadline){const k=deadlineStatus(m),v=deadlineLabel(m);if(el.dataset.status!==k)el.dataset.status=k;if(el.textContent!==v)el.textContent=v}})}
+function deadlineControls(m){const d=m&&m.deadline?new Date(m.deadline):null;return '<div id="mDeadlineFields"><label for="mDueDate">Срок (необязательно)</label><div class="deadline-fields"><input class="field" type="date" id="mDueDate" aria-label="Дата срока" value="'+(d?fmt(d):'')+'"><input class="field" type="time" id="mDueTime" aria-label="Время срока" value="'+(d?pad(d.getHours())+':'+pad(d.getMinutes()):'')+'"></div><p class="tiny">Без времени — до конца выбранного дня.</p></div>'}
+function syncDeadlineControls(){const daily=$('mRepeat').value==='daily';$('mDeadlineFields').hidden=daily;$('mDueDate').disabled=daily;$('mDueTime').disabled=daily}
 
 /* ---------- Ежедневные задачи ---------- */
 // Шаблон серии — задача repeat='daily' без sourceId. Копии создаются только из шаблонов.
 function ensureDaily(){
  const t=today();
  // прошлые разовые задачи и копии не нужны: история хранится в state.completed
- state.missions=state.missions.filter(m=>m.created>=t||(m.repeat==='daily'&&!m.sourceId));
+ state.missions=state.missions.filter(m=>m.created>=t||(m.repeat==='daily'&&!m.sourceId)||(m.repeat==='once'&&m.deadline&&!m.done));
  state.missions.filter(m=>m.repeat==='daily'&&!m.sourceId&&m.created<t).forEach(tpl=>{
   if(todaysMissions().length>=DAILY_LIMIT)return;
   if(state.missions.some(x=>x.sourceId===tpl.id&&x.created===t))return;
@@ -224,12 +231,13 @@ function render(){
  window.FormUI&&FormUI.sync(r);
 }
 function missionHTML(m){
- return `<div class="mission"><button class="check ${m.done?'done':''}" onclick="toggleMission('${m.id}')" aria-label="${m.done?'Отменить выполнение':'Отметить выполненной'}" title="${m.done?'Отменить выполнение':'Отметить выполненной'}">${m.done?'✓':''}</button><div style="min-width:0;flex:1"><div class="missiontitle" style="${m.done?'text-decoration:line-through;color:var(--dis)':''}">${esc(m.title)}</div><div class="missionmeta"><i class="cdot" style="background:${catColor(m.category)}"></i><span>${esc(categories[m.category]||m.category)}</span> · <span>${m.repeat==='daily'?'Каждый день':'Однократно'}</span></div></div><span class="xp">${m.done?'+'+XP_PER_MISSION+' XP':XP_PER_MISSION+' XP'}</span><button class="iconbtn edit" onclick="editMission('${m.id}')" aria-label="Изменить задачу" title="Изменить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></div>`;
+ return `<div class="mission"><button class="check ${m.done?'done':''}" onclick="toggleMission('${m.id}')" aria-label="${m.done?'Отменить выполнение':'Отметить выполненной'}" title="${m.done?'Отменить выполнение':'Отметить выполненной'}">${m.done?'✓':''}</button><div style="min-width:0;flex:1"><div class="missiontitle" style="${m.done?'text-decoration:line-through;color:var(--dis)':''}">${esc(m.title)}</div><div class="missionmeta"><i class="cdot" style="background:${catColor(m.category)}"></i><span>${esc(categories[m.category]||m.category)}</span> · <span>${m.repeat==='daily'?'Каждый день':'Однократно'}</span></div>${m.deadline?'<span class="deadline-pill" data-nt data-id="'+m.id+'" data-status="'+deadlineStatus(m)+'">'+esc(deadlineLabel(m))+'</span>':''}</div><span class="xp">${m.done?'+'+XP_PER_MISSION+' XP':XP_PER_MISSION+' XP'}</span><button class="iconbtn edit" onclick="editMission('${m.id}')" aria-label="Изменить задачу" title="Изменить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></div>`;
 }
 function renderMissions(){
- const todays=todaysMissions();
- $('dashMissions').innerHTML=todays.length?todays.map(missionHTML).join(''):'<div class="empty">Пока нет задач. Добавь первую.</div>';
- $('allMissions').innerHTML=todays.length?todays.map(missionHTML).join(''):'<div class="empty">Список задач пуст.</div>';
+ const todays=todaysMissions(),visible=visibleMissions();
+ $('dashMissions').innerHTML=visible.length?visible.map(missionHTML).join(''):'<div class="empty">Пока нет задач. Добавь первую.</div>';
+ const filter=$('deadlineFilter')?.value||'all',filtered=visible.filter(m=>filter==='all'||(m.deadline&&deadlineStatus(m)===filter));
+ $('allMissions').innerHTML=filtered.length?filtered.map(missionHTML).join(''):'<div class="empty">Список задач пуст.</div>';
  $('missionLimit').textContent=todays.length+' / '+DAILY_LIMIT;
  $('missionSummary').textContent=i18('{a} выполнено · {b} создано',{a:todays.filter(m=>m.done).length,b:todays.length});
 }
@@ -261,7 +269,8 @@ function undoMission(m){
  save();render();toast(xp?i18('Выполнение отменено · −{n} XP',{n:xp}):'Задача возвращена в список');
 }
 function openMission(m=null){
- $('modal').innerHTML=`<h3>${m?'Изменить задачу':'Новая задача'}</h3><label>Название задачи</label><input class="field" id="mTitle" maxlength="70" placeholder="Например: прочитать 10 страниц" value="${m?esc(m.title):''}"><label>Категория</label><select class="field" id="mCategory">${Object.entries(categories).map(([k,v])=>`<option value="${k}" ${m&&m.category===k?'selected':''}>${v}</option>`).join('')}</select><label>Повторение</label><select class="field" id="mRepeat"><option value="once">Однократно</option><option value="daily" ${m&&m.repeat==='daily'?'selected':''}>Каждый день</option></select><div class="row" style="margin-top:17px"><button class="btn ghost" onclick="closeModal()">Отмена</button><button class="btn" onclick="saveMission('${m?m.id:''}')">Сохранить</button></div>${m?`<button class="btn secondary small" style="margin-top:12px;color:var(--mut)" onclick="deleteMission('${m.id}')">${m.repeat==='daily'?'Удалить серию':'Удалить задачу'}</button>`:''}`;
+ $('modal').innerHTML=`<h3>${m?'Изменить задачу':'Новая задача'}</h3><label>Название задачи</label><input class="field" id="mTitle" maxlength="70" placeholder="Например: прочитать 10 страниц" value="${m?esc(m.title):''}"><label>Категория</label><select class="field" id="mCategory">${Object.entries(categories).map(([k,v])=>`<option value="${k}" ${m&&m.category===k?'selected':''}>${v}</option>`).join('')}</select><label>Повторение</label><select class="field" id="mRepeat"><option value="once">Однократно</option><option value="daily" ${m&&m.repeat==='daily'?'selected':''}>Каждый день</option></select>${deadlineControls(m)}<div class="row" style="margin-top:17px"><button class="btn ghost" onclick="closeModal()">Отмена</button><button class="btn" onclick="saveMission('${m?m.id:''}')">Сохранить</button></div>${m?`<button class="btn secondary small" style="margin-top:12px;color:var(--mut)" onclick="deleteMission('${m.id}')">${m.repeat==='daily'?'Удалить серию':'Удалить задачу'}</button>`:''}`;
+ $('mRepeat').addEventListener('change',syncDeadlineControls);syncDeadlineControls();
  showModal();
 }
 function editMission(id){const m=state.missions.find(x=>x.id===id);if(m)openMission(m)}
@@ -269,6 +278,10 @@ function saveMission(id){
  const title=$('mTitle').value.trim();
  if(!title){toast('Введи название задачи');return}
  const data={title,category:$('mCategory').value,repeat:$('mRepeat').value};
+ const dueDate=$('mDueDate').value,dueTime=$('mDueTime').value;
+ if(data.repeat==='once'&&dueTime&&!dueDate){toast('Выбери дату срока');return}
+ if(data.repeat==='once'&&dueDate){const d=new Date(dueDate+'T'+(dueTime||'23:59')+':00');if(!Number.isFinite(d.getTime())){toast('Проверь дату срока');return}data.deadline=d.toISOString()}
+ else data.deadline=null;
  if(id){
   const m=state.missions.find(x=>x.id===id);
   if(!m){closeModal();render();return}
@@ -607,7 +620,7 @@ function openDay(k){
 }
 document.addEventListener('click',e=>{const w=e.target.closest&&e.target.closest('.wd');if(w)openDay(w.dataset.wd)});
 /* ---------- Запуск ---------- */
-if('serviceWorker'in navigator){
+if('serviceWorker'in navigator && !location.hostname.endsWith('.preview.bl.run')){
  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').then(reg=>{
   const offer=w=>{if(navigator.serviceWorker.controller)showUpdate(w)};
   if(reg.waiting)offer(reg.waiting);
@@ -618,5 +631,5 @@ if('serviceWorker'in navigator){
 }
 // PWA может часами лежать в фоне: пересчитываем день при возврате и по таймеру
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&today()!==currentDay)render()});
-setInterval(()=>{if(today()!==currentDay)render()},30000);
+setInterval(()=>{if(today()!==currentDay)render();else refreshDeadlineLabels()},30000);
 window.__boot=boot; // запускается из auth.js только после успешной проверки входа

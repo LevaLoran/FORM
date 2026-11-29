@@ -70,7 +70,7 @@
 
   <main>
     <section id="dashboard" class="screen active">
-      <div class="heading" id="homeHead">Главная</div>
+      <div class="heading" id="homeHead">Главная</div><div class="evolution-version" data-nt>EVOLUTION</div>
       <div class="rankcard"><div class="crest" id="rankCrest"></div><div class="rc-body"><div class="row"><strong id="rankName" class="rname">Новичок</strong><span class="tag" id="rankLevel">01</span></div><div class="dnwrap" id="totalXp"></div><div class="row tiny"><span id="xpText">0 / 100 XP</span><span id="xpPercent">0%</span></div><div class="asc" id="xpAscii" aria-hidden="true"></div><div class="progress"><i id="rankBar" style="width:0%"></i></div></div></div>
       <div class="stats two"><div class="stat"><div class="tiny">Всего задач</div><div class="big" id="totalDone">0</div></div><div class="stat"><div class="tiny">Серия, дней</div><div class="big" id="streak">0</div></div></div>
       <div class="panel nextrank" id="nextRank" role="button" tabindex="0" onclick="showScreen('ranks')" onkeydown="if(event.key==='Enter')showScreen('ranks')"></div>
@@ -86,7 +86,7 @@
       <div class="heading">Задачи</div>
       <div class="row"><span class="sub" id="missionSummary">Ежедневные задачи</span><button class="btn small primary" onclick="openMission()">+ Добавить</button></div>
       <div class="sectiontitle"><span>Сегодня</span><span id="missionLimit">0 / 10</span></div>
-      <div id="allMissions"></div>
+      <label for="deadlineFilter">Фильтр по сроку</label><select class="field" id="deadlineFilter" onchange="renderMissions()"><option value="all">Все задачи</option><option value="active">Срок</option><option value="soon">Срок скоро</option><option value="late">Просрочено</option><option value="done">Выполнено</option></select><div id="allMissions"></div>
       <details class="dd" style="margin-top:18px"><summary>Идеи для задач</summary><div class="ddm"><button onclick="suggestMissions()">Подобрать задачи</button><div id="suggestions"></div></div></details>
     </section>
 
@@ -229,11 +229,11 @@
 <div class="modalback" id="modalBack" onclick="if(event.target===this)closeModal()"><div class="modal" id="modal"></div></div>
 <div class="toast" id="toast"></div>
 <script src="config.js"></script>
-<script src="lang-data.js"></script>
+<script src="lang-data.js?v=evolution-3"></script>
 <script src="i18n.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="extras.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=evolution-3"></script>
 <script src="sync.js"></script>
 <script src="upload.js"></script>
   <script src="settings.js"></script>
@@ -246,4 +246,5 @@
 <script src="form-ai-character.js" defer></script>
 <script src="form-ai.js" defer></script>
 <link rel="stylesheet" href="form-1.0.2.css">
+<link rel="stylesheet" href="evolution.css?v=evolution-3">
 </body></html>
