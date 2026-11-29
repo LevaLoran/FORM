@@ -86,7 +86,7 @@
       <div class="heading">Задачи</div>
       <div class="row"><span class="sub" id="missionSummary">Ежедневные задачи</span><button class="btn small primary" onclick="openMission()">+ Добавить</button></div>
       <div class="sectiontitle"><span>Сегодня</span><span id="missionLimit">0 / 10</span></div>
-      <div id="allMissions"></div>
+      <label for="deadlineFilter">Фильтр по сроку</label><select class="field" id="deadlineFilter" onchange="renderMissions()"><option value="all">Все задачи</option><option value="active">Срок</option><option value="soon">Срок скоро</option><option value="late">Просрочено</option><option value="done">Выполнено</option></select><div id="allMissions"></div>
       <details class="dd" style="margin-top:18px"><summary>Идеи для задач</summary><div class="ddm"><button onclick="suggestMissions()">Подобрать задачи</button><div id="suggestions"></div></div></details>
     </section>
 
@@ -246,4 +246,5 @@
 <script src="form-ai-character.js" defer></script>
 <script src="form-ai.js" defer></script>
 <link rel="stylesheet" href="form-1.0.2.css">
+<link rel="stylesheet" href="evolution.css">
 </body></html>
