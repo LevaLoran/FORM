@@ -620,7 +620,7 @@ function openDay(k){
 }
 document.addEventListener('click',e=>{const w=e.target.closest&&e.target.closest('.wd');if(w)openDay(w.dataset.wd)});
 /* ---------- Запуск ---------- */
-if('serviceWorker'in navigator){
+if('serviceWorker'in navigator && !location.hostname.endsWith('.preview.bl.run')){
  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').then(reg=>{
   const offer=w=>{if(navigator.serviceWorker.controller)showUpdate(w)};
   if(reg.waiting)offer(reg.waiting);
