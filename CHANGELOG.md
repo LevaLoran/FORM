@@ -1,3 +1,9 @@
+## FORM 1.2.2 — Authentication restored (2026-11-30)
+
+- Restored email registration and GitHub sign-in from the pre-maintenance backup.
+- Retained factual data notice and updated the PWA cache.
+- No database or user-data changes. Localization and legal compliance work remain incomplete.
+
 ## FORM 1.2.1 — Privacy maintenance (2026-11-30)
 
 - Published a factual data-handling notice before login and in privacy settings.
