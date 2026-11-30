@@ -40,7 +40,7 @@ function human(e){
 function showLogin(problem){
   setAuth('out');
   const off=!!problem;
-  document.querySelectorAll('.au-btn,#auSubmit,#auForgot').forEach(b=>{const disabled=off||b.dataset.provider==='github';b.dataset.off=disabled?'1':'0';b.disabled=disabled});
+  document.querySelectorAll('.au-btn,#auSubmit,#auForgot').forEach(b=>{b.dataset.off=off?'1':'0';b.disabled=off});
   ['auEmail','auPass','auPass2'].forEach(id=>{const i=$(id);if(i)i.disabled=off});
   if(problem==='config')say('Вход временно недоступен: приложение ещё не подключено к серверу. Подключение выполняет владелец.');
   else if(problem==='lib')say('Не удалось загрузить модуль входа. Проверьте интернет и обновите страницу.');
@@ -49,7 +49,6 @@ function showLogin(problem){
   else say('');
 }
 function setMode(m){
-  if(m==='up'){say('Регистрация временно приостановлена.');return;}
   mode=m;const up=m==='up';
   document.querySelectorAll('.au-tabs button').forEach(b=>{const on=b.dataset.mode===m;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
   $('auPass2').hidden=!up;$('auForgot').hidden=up;
@@ -89,20 +88,36 @@ async function check(){
 }
 
 async function github(){
-  say('Вход через GitHub временно приостановлен. Уже открытые сессии не отключаются этим обновлением.');
+  if(!sb)return;
+  say('');busy('github');
+  try{
+    const {error}=await sb.auth.signInWithOAuth({provider:'github',options:{redirectTo:SITE}});
+    if(error)throw error;
+  }catch(e){busy(null);say('Не удалось начать вход через GitHub. Попробуйте ещё раз.')}
 }
 
 async function submitMail(ev){
   ev.preventDefault();if(!sb)return;
-  if(mode==='up')return say('Регистрация временно приостановлена.');
-  const email=$('auEmail').value.trim(),pass=$('auPass').value;
+  const email=$('auEmail').value.trim(),pass=$('auPass').value,up=mode==='up';
   if(!EMAIL.test(email))return say('Введите корректный адрес почты.');
   if(!pass)return say('Введите пароль.');
+  if(up){
+    if(pass.length<8)return say('Пароль должен быть не короче 8 символов.');
+    if(pass!==$('auPass2').value)return say('Пароли не совпадают.');
+  }
   say('');busy('mail');
   try{
-    const {data,error}=await sb.auth.signInWithPassword({email,password:pass});
-    if(error)throw error;
-    busy(null);enter(data.user);
+    if(up){
+      const {data,error}=await sb.auth.signUp({email,password:pass,options:{emailRedirectTo:SITE}});
+      if(error)throw error;
+      if(data.session){busy(null);return enter(data.user)} // подтверждение почты отключено: аккаунт сразу готов
+      if(data.user&&Array.isArray(data.user.identities)&&!data.user.identities.length){busy(null);return say('Этот адрес уже зарегистрирован. Войдите или восстановите пароль.')}
+      busy(null);setMode('in');pendingMail=email;showResend(true);say(i18('Письмо с подтверждением отправлено на {e}. Откройте ссылку из письма (проверьте и «Спам»), затем войдите.',{e:email}),true);
+    }else{
+      const {data,error}=await sb.auth.signInWithPassword({email,password:pass});
+      if(error)throw error;
+      busy(null);enter(data.user);
+    }
   }catch(e){busy(null);const nc=e&&(e.code==='email_not_confirmed'||/not confirmed/i.test(String(e.message||'')));if(nc){pendingMail=email;showResend(true)}say(human(e))}
 }
 
