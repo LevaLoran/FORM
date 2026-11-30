@@ -1,3 +1,10 @@
+## FORM 1.2.1 — Privacy maintenance (2026-11-30)
+
+- Published a factual data-handling notice before login and in privacy settings.
+- Temporarily disabled email signup and initiation of GitHub OAuth in the updated client; existing email sign-in, current sessions, password recovery and existing progress export remain available.
+- Refreshed PWA cache. No changes to the production database or deletion of user data.
+- This is a transitional client patch, not server-side closure of signups or a compliance certification. Russian hosting, formal operator details, legal documents, consent enforcement, rights workflow and server-side controls remain pending.
+
 ## FORM 1.1.1 — Formik & profile customization fixes (2026-11-23)
 
 - Replaced FORM AI BETA chat with Formik, a non-generative local guide driven by tappable questions.
