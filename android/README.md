@@ -1,0 +1,2 @@
+# FORM Android
+WebView client of current GitHub Pages FORM. Debug APK only, package com.levaloran.form; cannot replace a previously signed APK unless signatures and package match. Export may require browser. Existing website and backend unchanged. Android 6+. Build on a trusted runner; test on a device before distribution.
