@@ -41,6 +41,7 @@
       <input class="field" id="auEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="E-mail" aria-label="E-mail">
       <input class="field" id="auPass" type="password" autocomplete="current-password" placeholder="Пароль" aria-label="Пароль">
       <input class="field" id="auPass2" type="password" autocomplete="new-password" placeholder="Повторите пароль" aria-label="Повторите пароль" hidden>
+      <div id="privacySignup" hidden><label style="display:flex;align-items:flex-start;gap:8px"><input type="checkbox" id="privacySignupAccept"> <span>Я отдельно подтверждаю <a href="docs/consent-draft.html" target="_blank" rel="noopener">проект согласия на обработку данных</a> (тестовый режим).</span></label></div>
       <button class="btn primary block" id="auSubmit" type="submit">Войти<u class="au-spin" aria-hidden="true"></u></button>
       <button class="au-link" id="auForgot" type="button">Забыли пароль?</button>
       <button class="au-link" id="auResend" type="button" hidden>Отправить письмо ещё раз</button>
@@ -53,6 +54,7 @@
     </form>
     <p class="au-err" id="authErr" role="alert" hidden></p>
     <p class="au-ok" id="authOk" role="status" hidden></p>
+    <p class="au-note"><a href="docs/privacy-policy-draft.html" target="_blank" rel="noopener">Проект политики</a> · <a href="docs/consent-draft.html" target="_blank" rel="noopener">Проект согласия</a></p>
     <p class="au-note">Пароль передаётся по защищённому соединению и хранится на сервере только в виде хеша.</p>
   </div>
   <div class="au-load" aria-hidden="true"><i></i></div>
@@ -203,7 +205,7 @@
     <section id="privacy" class="screen">
       <div class="subhead"><button class="btn ghost small" type="button" data-act="back">‹ Назад</button></div>
       <div class="heading">Приватность</div>
-      <div id="privBody"></div>
+      <p><a href="docs/privacy-policy-draft.html" target="_blank" rel="noopener">Проект политики обработки данных</a> · <a href="docs/consent-draft.html" target="_blank" rel="noopener">Проект отдельного согласия</a></p><div id="privBody"></div>
     </section>
 
     <section id="owner" class="screen">
@@ -241,6 +243,9 @@
 <script src="ui.js"></script>
 <script src="social.js"></script>
 <script src="shared-tasks.js" defer></script>
+<dialog id="privacyReviewDialog" aria-labelledby="privacyReviewHeading" style="max-width:min(440px,90vw);border:1px solid #999;border-radius:20px;padding:24px;color:CanvasText;background:Canvas">
+<h2 id="privacyReviewHeading">Конфиденциальность FORM</h2><p>Тестовая версия документа. Используйте только синтетические данные.</p><p><a href="docs/privacy-policy-draft.html" target="_blank" rel="noopener">Политика</a> · <a href="docs/consent-draft.html" target="_blank" rel="noopener">Отдельное согласие</a></p><label style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="privacyReviewAccept"> Я отдельно подтверждаю проект согласия на обработку данных.</label><p id="privacyReviewStatus" role="status"></p><div style="display:flex;gap:12px;flex-wrap:wrap"><button type="button" class="btn" id="privacyReviewSubmit" disabled>Подтвердить</button><button type="button" class="btn ghost" id="privacyReviewDecline">Отказаться и выйти</button></div></dialog>
+<script src="privacy-review.js"></script>
 <script src="auth.js"></script>
 <script src="form-1.0.2.js" defer></script>
 <script src="form-ai-character.js" defer></script>
