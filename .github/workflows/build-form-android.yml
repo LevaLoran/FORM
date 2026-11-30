@@ -18,6 +18,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+      - run: |
+          mkdir -p android/app/src/main/res/drawable
+          base64 -d android/form-icon.jpg.base64 > android/app/src/main/res/drawable/form_icon.jpg
+          test "$(wc -c < android/app/src/main/res/drawable/form_icon.jpg)" = 2506
       - run: gradle assembleDebug --no-daemon
         working-directory: android
       - uses: actions/upload-artifact@v4
