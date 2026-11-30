@@ -92,15 +92,7 @@ async function check(){
 }
 
 async function github(){
-  if(!sb)return;
-  return say('GitHub OAuth отключён в тестовой версии до проверки передачи данных.');
-  /*
-  say('');busy('github');
-  try{
-    const {error}=await sb.auth.signInWithOAuth({provider:'github',options:{redirectTo:SITE}});
-    if(error)throw error;
-  }catch(e){busy(null);say('Не удалось начать вход через GitHub. Попробуйте ещё раз.')}
-*/
+  say('GitHub OAuth отключён в тестовой версии до проверки передачи данных.');
 }
 
 async function submitMail(ev){
