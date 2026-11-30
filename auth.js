@@ -42,7 +42,8 @@ function showLogin(problem){
   const off=!!problem;
   document.querySelectorAll('.au-btn,#auSubmit,#auForgot').forEach(b=>{b.dataset.off=off?'1':'0';b.disabled=off});
   ['auEmail','auPass','auPass2'].forEach(id=>{const i=$(id);if(i)i.disabled=off});
-  if(problem==='config')say('Вход временно недоступен: приложение ещё не подключено к серверу. Подключение выполняет владелец.');
+  if(problem==='privacy-review')say('Тестовая версия: облачный вход отключён до подтверждения тестового окружения.');
+  else if(problem==='config')say('Вход временно недоступен: приложение ещё не подключено к серверу. Подключение выполняет владелец.');
   else if(problem==='lib')say('Не удалось загрузить модуль входа. Проверьте интернет и обновите страницу.');
   else if(url.code==='otp_expired'||/expired/i.test(urlErr))say('Ссылка устарела или уже использована. Введите почту и нажмите «Отправить письмо ещё раз».');
   else if(urlErr)say(i18('Вход не выполнен: {e}',{e:urlErr}));
@@ -50,6 +51,8 @@ function showLogin(problem){
 }
 function setMode(m){
   mode=m;const up=m==='up';
+  $('privacySignup').hidden=!up;
+  $('privacySignupAccept').checked=false;
   document.querySelectorAll('.au-tabs button').forEach(b=>{const on=b.dataset.mode===m;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
   $('auPass2').hidden=!up;$('auForgot').hidden=up;
   $('auSubmit').firstChild.textContent=up?'Создать аккаунт':'Войти';
@@ -63,6 +66,7 @@ function showRecovery(){
 }
 
 async function check(){
+  if(!window.FormPrivacy||!window.FormPrivacy.allowed(C))return showLogin('privacy-review');
   if(!configured)return showLogin('config');
   if(!window.supabase||!window.supabase.createClient)return showLogin('lib');
   sb=window.supabase.createClient(C.supabaseUrl.replace(/\/$/,''),C.supabaseAnonKey,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'form-auth'}});
@@ -89,11 +93,14 @@ async function check(){
 
 async function github(){
   if(!sb)return;
+  return say('GitHub OAuth отключён в тестовой версии до проверки передачи данных.');
+  /*
   say('');busy('github');
   try{
     const {error}=await sb.auth.signInWithOAuth({provider:'github',options:{redirectTo:SITE}});
     if(error)throw error;
   }catch(e){busy(null);say('Не удалось начать вход через GitHub. Попробуйте ещё раз.')}
+*/
 }
 
 async function submitMail(ev){
@@ -102,6 +109,7 @@ async function submitMail(ev){
   if(!EMAIL.test(email))return say('Введите корректный адрес почты.');
   if(!pass)return say('Введите пароль.');
   if(up){
+    if(!$('privacySignupAccept').checked)return say('Ознакомьтесь с отдельным согласием и подтвердите его перед регистрацией.');
     if(pass.length<8)return say('Пароль должен быть не короче 8 символов.');
     if(pass!==$('auPass2').value)return say('Пароли не совпадают.');
   }
@@ -166,7 +174,17 @@ async function submitRecovery(ev){
 }
 
 async function enter(u){
-  if(entered)return;entered=true;user=u;
+  if(entered)return;entered=true;
+  try{
+    setAuth('out');
+    if(!await window.FormPrivacy.requireConsent(sb)){
+      await sb.auth.signOut({scope:'local'});return location.replace(location.pathname);
+    }
+  }catch(_){
+    try{await sb.auth.signOut({scope:'local'})}catch(__){}
+    entered=false;return showLogin('privacy-review');
+  }
+  user=u;
   try{window.formSetUser(u)}catch(e){console.error(e)}
   H.classList.add('hydrating');setAuth('in');renderAccount();
   const t0=Date.now();
