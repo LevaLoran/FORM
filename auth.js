@@ -62,7 +62,27 @@ function showRecovery(){
   const t=$('recPass');if(t)t.focus();
 }
 
+// The native client keeps the PKCE verifier in its own WebView storage.
+// A browser receiving a callback without that verifier must not consume the code.
+function offerAndroidReturn(){
+  if(!/Android/i.test(navigator.userAgent)||/FORMAndroid\//.test(navigator.userAgent)||!url.hadCode||urlErr)return false;
+  const code=new URLSearchParams(location.search).get('code')||'';
+  if(!/^[A-Za-z0-9._~-]{16,512}$/.test(code))return false;
+  try{if(localStorage.getItem('form-auth-code-verifier'))return false}catch(_){return false}
+  const link=$('androidReturnLink'), panel=$('androidReturnPanel');
+  if(!link||!panel)return false;
+  // Only a short-lived PKCE code, never a password, access token or refresh token.
+  link.href='com.levaloran.form://auth/callback?code='+encodeURIComponent(code);
+  cleanUrl();
+  setAuth('out');
+  panel.hidden=false;
+  for(const el of document.querySelectorAll('#authCard .au-btn,#authCard .au-or,#authCard .au-tabs,#authForm,#recForm'))el.hidden=true;
+  $('androidBrowserContinue').href=SITE;
+  return true;
+}
+
 async function check(){
+  if(offerAndroidReturn())return;
   if(!configured)return showLogin('config');
   if(!window.supabase||!window.supabase.createClient)return showLogin('lib');
   sb=window.supabase.createClient(C.supabaseUrl.replace(/\/$/,''),C.supabaseAnonKey,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'form-auth'}});
@@ -84,7 +104,7 @@ async function check(){
     try{await sb.auth.signOut({scope:'local'})}catch(_){}
   }
   checked=true;showLogin();
-  if(url.hadCode&&!urlErr)say('Если вы переходили по ссылке из письма, почта подтверждена. Теперь войдите, указав e-mail и пароль.',true);
+  if(url.hadCode&&!urlErr)say('Не удалось завершить вход в этом окне. Если вы подтвердили почту, вернитесь в FORM и войдите по почте. Для GitHub начните вход заново.');
 }
 
 async function github(){

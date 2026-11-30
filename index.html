@@ -51,6 +51,12 @@
       <input class="field" id="recPass2" type="password" autocomplete="new-password" placeholder="Повторите пароль" aria-label="Повторите пароль">
       <button class="btn primary block" id="recSubmit" type="submit">Сохранить пароль<u class="au-spin" aria-hidden="true"></u></button>
     </form>
+    <section id="androidReturnPanel" hidden aria-labelledby="androidReturnTitle" style="text-align:center;padding:12px 0">
+      <h2 id="androidReturnTitle">Завершите вход в FORM</h2>
+      <p>Если вы начали вход или регистрацию в Android-приложении, вернитесь в него. Код входа действует ограниченное время.</p>
+      <a class="au-primary" id="androidReturnLink" style="display:inline-block;padding:12px 20px;border:1px solid currentColor;border-radius:12px" rel="noreferrer">Открыть FORM</a>
+      <p><a id="androidBrowserContinue" href="./">Продолжить в браузере</a></p>
+    </section>
     <p class="au-err" id="authErr" role="alert" hidden></p>
     <p class="au-ok" id="authOk" role="status" hidden></p>
     <p class="au-note">Пароль передаётся по защищённому соединению и хранится на сервере только в виде хеша.</p>
@@ -241,7 +247,7 @@
 <script src="ui.js"></script>
 <script src="social.js"></script>
 <script src="shared-tasks.js" defer></script>
-<script src="auth.js?v=restore-auth-122"></script>
+<script src="auth.js?v=android-return-123"></script>
 <script src="form-1.0.2.js" defer></script>
 <script src="form-ai-character.js" defer></script>
 <script src="form-ai.js" defer></script>
