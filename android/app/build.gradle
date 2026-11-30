@@ -1,0 +1,7 @@
+plugins { id 'com.android.application' }
+android {
+ namespace 'com.levaloran.form'
+ compileSdk 35
+ defaultConfig { applicationId 'com.levaloran.form'; minSdk 23; targetSdk 34; versionCode 10201; versionName '1.2.1' }
+ compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
