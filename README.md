@@ -197,3 +197,11 @@ License is not declared yet. Contact the maintainer before redistributing.
 - [日本語](README.ja.md)
 
 Full version history: [CHANGELOG.md](CHANGELOG.md).
+
+## FORM 2027
+
+FORM 2027 introduces a seasonal profile frame and a refined Development Balance; the rest of the interface is unchanged.
+
+## Author’s Telegram channel
+
+[Telegram · LevLoran](https://t.me/LevLoran)

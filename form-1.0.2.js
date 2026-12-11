@@ -16,19 +16,19 @@ function build(){
  const total=(data.reduce((sum,c)=>sum+c.p,0)/data.length/10).toFixed(1);
  let ring='',cards='';
  data.forEach((e,i)=>{
-   const a=i*60+3,b=a+54,xy=polar(172,(a+b)/2),color='var(--c-'+e.id+')';
+   const a=i*60+4,b=a+52,xy=polar(179,(a+b)/2),color='var(--c-'+e.id+')';
    ring+='<g class="fw-segment" data-tree-focus="'+e.id+'" role="button" tabindex="0" aria-label="'+treeLab[e.id]+' '+e.p+' процентов" style="--fw-color:'+color+'">'+
-     '<path class="fw-background" d="'+sector(a,b,121,220)+'"/>'+
-     '<path class="fw-fill" d="'+sector(a,b,121,Math.max(122,121+99*e.p/100))+'"/>'+
+     '<path class="fw-background" d="'+sector(a,b,153,205)+'"/>'+
+     (e.p>0?'<path class="fw-fill" d="'+sector(a,a+(b-a)*e.p/100,153,205)+'"/>':'')+
      '<text class="fw-icon" x="'+xy[0]+'" y="'+xy[1]+'" dominant-baseline="middle" text-anchor="middle">'+symbols[e.id]+'</text></g>';
    cards+='<button type="button" class="fw-item" style="--fw-color:'+color+'" data-tree-focus="'+e.id+'">'+
       '<span class="fw-item-icon">'+symbols[e.id]+'</span><span class="fw-item-copy"><strong>'+treeLab[e.id]+'</strong><small>'+descriptions[e.id]+' · '+e.xp+' очк.</small></span>'+
-      '<span class="fw-item-score">'+e.p+'% <span>›</span></span></button>';
+      '<span class="fw-item-score">'+e.p+'% <span>›</span></span><span class="fw-item-track" aria-hidden="true"><i style="width:'+e.p+'%"></i></span></button>';
  });
  return '<section class="fw-overview" aria-label="Баланс развития навыков">'+
    '<div class="fw-title"><div><span class="fw-kicker">FORM // RPG PROGRESSION</span><h3>Баланс развития</h3><p>Выбери направление и открой его дерево навыков.</p></div><span class="fw-badge">6 направлений</span></div>'+
    '<div class="fw-chart"><svg viewBox="0 0 500 500" role="group" aria-label="Шесть направлений развития">'+ring+
-   '<circle cx="250" cy="250" r="111" class="fw-center"/>'+
+   '<circle cx="250" cy="250" r="126" class="fw-center"/>'+
    '<g class="fw-central"><text x="250" y="226" text-anchor="middle" class="fw-central-kicker">ОБЩИЙ ПРОГРЕСС</text>'+
    '<text x="250" y="265" text-anchor="middle" class="fw-central-value">'+total+'<tspan class="fw-central-max">/10</tspan></text>'+
    '<text x="250" y="289" text-anchor="middle" class="fw-central-sub">SHAPE YOURSELF</text></g></svg></div>'+

@@ -40,3 +40,11 @@
 Налаштування сервера для власника: [README.md (English)](README.md#owner-setup-supabase).
 
 Повна історія: [CHANGELOG.md](CHANGELOG.md).
+
+## FORM 2027
+
+FORM 2027 додає святкову рамку профілю та оновлений баланс розвитку. Решта інтерфейсу не змінюється.
+
+## Telegram-канал автора
+
+[Telegram · LevLoran](https://t.me/LevLoran)

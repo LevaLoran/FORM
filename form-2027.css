@@ -1,0 +1,26 @@
+/* Scoped gift modal; no global theme or layout changes. */
+.fw27-dialog{box-sizing:border-box;width:min(390px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;border:1px solid #adcede60;border-radius:26px;padding:0;background:var(--surf);color:var(--ink);box-shadow:0 20px 70px #0005;font-family:var(--sans,system-ui)}
+.fw27-dialog::backdrop{background:#0b152266;backdrop-filter:blur(6px)}
+.fw27-content{padding:24px;text-align:center;animation:fw27-in .4s cubic-bezier(.2,.8,.2,1) both}
+.fw27-kicker{font:650 11px var(--mono,monospace);letter-spacing:.16em;color:var(--mut)}
+.fw27-dialog h2{margin:8px 0 5px;font-size:26px;letter-spacing:-.04em}
+.fw27-caption{font-size:13px;color:var(--mut);margin:0}
+.fw27-stage{height:210px;position:relative;display:grid;place-items:center;isolation:isolate;background:radial-gradient(ellipse,#99d9f41d,transparent 65%)}
+.fw27-character{width:152px;height:152px;position:absolute;top:10px;left:50%;transform:translateX(-50%);animation:fw27-in .45s ease both}
+.fw27-box{width:86px;height:80px;position:absolute;top:113px;left:50%;transform:translateX(-50%);animation:fw27-float 2.8s ease-in-out infinite}
+.fw27-box svg{width:100%;height:100%;overflow:visible}
+.fw27-lid{transform-origin:20px 40px;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.fw27-open .fw27-lid{transform:translate(-3px,-28px) rotate(-23deg);opacity:.3}
+.fw27-preview{position:relative;animation:fw27-in .4s ease both}
+.fw27-snow{pointer-events:none;position:absolute;inset:30px 0;display:grid;place-items:center;color:#8abbd4;font-size:22px;letter-spacing:14px;opacity:0;z-index:-1}
+.fw27-open .fw27-snow{animation:fw27-spark .7s ease both}
+.fw27-claim,.fw27-later{display:block;width:100%;min-height:44px;border-radius:13px;font:650 14px var(--sans,system-ui);cursor:pointer}
+.fw27-claim{background:#d6eaf5;border:1px solid #a6c8dc;color:#1c3547}.fw27-claim:disabled{opacity:.6;cursor:wait}
+.fw27-later{margin-top:7px;background:transparent;color:var(--mut);border:0}
+.fw27-error{font-size:12px;color:var(--ink);margin:0 0 8px}.fw27-error:empty{display:none}
+.fw27-dialog [hidden]{display:none!important}
+@keyframes fw27-in{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+@keyframes fw27-float{0%,100%{translate:0 0}50%{translate:0 -4px}}
+@keyframes fw27-spark{0%{opacity:0;scale:.7}45%{opacity:.9}100%{opacity:0;scale:1.2}}
+html[data-anim=off] .fw27-dialog *,html[data-anim=off] .fw27-dialog *::before{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){.fw27-dialog *,.fw27-dialog *::before{animation:none!important;transition:none!important}}

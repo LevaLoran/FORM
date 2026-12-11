@@ -138,7 +138,7 @@ async function fileToCover(f,w,h){
 }
 
 /* ---------- рамки аватара ---------- */
-const FRAMES=[['none','Без рамки',0],['ring','Кольцо',0],['dots','Точки',2],['double','Двойная',4],['orbit','Орбита',8],['halo','Ореол',10],['aurora','Аврора','x'],['crown','Корона','x'],['void','Пустота','x']];
+const FRAMES=[['none','Без рамки',0],['ring','Кольцо',0],['dots','Точки',2],['double','Двойная',4],['orbit','Орбита',8],['halo','Ореол',10],['aurora','Аврора','x'],['crown','Корона','x'],['void','Пустота','x'],['winter2027','FORM 2027 · Winter','x']];
 const myRank=()=>rankIndex(state.xp);
 const isOwner=()=>!!(S.me&&S.me.role==='owner'); // только подсказка для интерфейса: права проверяет сервер
 const frameOk=f=>{
@@ -158,6 +158,7 @@ function tagsHTML(tags){
 }
 const roleChip=r=>r&&r!=='user'?'<span class="rolechip r-'+esc(r)+'">'+esc(i18(ROLE_L[r]||r))+'</span>':'';
 const letter=n=>(String(n||'?').trim().charAt(0)||'?').toUpperCase();
+function winterArt(){return '<svg class="fw27-frame-art" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g fill="none" stroke="#edf9ff" stroke-width="2.4" stroke-linecap="round"><path d="M17 17 Q22 11 28 13 M42 5 Q49 9 55 5 M67 9 Q74 10 80 17 M93 36 L95 43 M7 39 L5 46"/><path d="M12 72 Q17 82 24 83 M47 95 Q54 92 61 95"/></g><g class="fw27-flakes" fill="#e1f4ff"><circle cx="10" cy="27" r="1.6"/><circle cx="29" cy="8" r="1.3"/><circle cx="83" cy="19" r="1.5"/><circle cx="92" cy="65" r="1.7"/></g><g transform="translate(9 77)"><circle cy="11" r="8" fill="#ecf8ff" stroke="#8abbd4" stroke-width="1"/><circle cy="0" r="5.8" fill="#f8fcff" stroke="#8abbd4" stroke-width=".8"/><path d="M-5 5h10v2H-5z" fill="#b84a54"/><path d="M-6 -4h12v2H-6zM-4 -9h8v6h-8z" fill="#293b50"/><g fill="#273447"><circle cx="-2" cy="-1" r=".7"/><circle cx="2" cy="-1" r=".7"/><circle cy="10" r=".8"/><circle cy="14" r=".8"/></g><path d="M0 1l4 1-4 1z" fill="#e9a365"/></g></svg>'}
 function avHTML(u,size,o){
   o=o||{};
   const img=safeImg(o.big?(u.avatar_anim||u.avatar||u.avatar_thumb):(u.avatar_thumb||u.avatar));
@@ -165,7 +166,7 @@ function avHTML(u,size,o){
   const dot=o.noDot||u.online==null?'':'<i class="odot'+(u.online?' on':'')+'" aria-hidden="true"></i>';
   return '<span class="pav f-'+fr+'" style="--s:'+size+'px;--pc:'+hex(u.color)+'"><span class="av" style="--s:'+size+'px">'+
     (img?'<img alt="" decoding="async" src="'+img+'">':'<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" style="fill:var(--bg2)"/><text x="24" y="32" text-anchor="middle" font-size="22" font-family="ui-monospace,Menlo,monospace" fill="currentColor">'+esc(letter(name))+'</text></svg>')+
-    '</span>'+dot+'</span>';
+    '</span>'+(fr==='winter2027'?winterArt():'')+dot+'</span>';
 }
 
 /* ---------- мой профиль: кэш, отправка на сервер ---------- */
@@ -911,6 +912,14 @@ async function start(client,user){
   try{S.me=await rpc('get_my_profile');S.loadErr=null;saveCache()}
   catch(e){S.loadErr=e;console.warn('social',e&&e.message);renderIdCard();renderAll();return}
   renderIdCard();
+  const offerWinter=()=>{if(window.Form2027)window.Form2027.offer({
+    status:()=>rpc('form_2027_gift_status',{}),
+    claim:async()=>{S.me=await rpc('claim_form_2027_gift',{});saveCache();renderIdCard();renderAll();},
+    equip:async()=>{S.me=await rpc('update_profile',{p:{theme:{frame:'winter2027'}}});saveCache();renderIdCard();renderAll();},
+    preview:()=>avHTML({display_name:S.me.display_name,avatar_thumb:state.avatar||null,color:S.me.color,frame:'winter2027'},86,{noDot:true}),
+    active:()=>document.documentElement.dataset.auth==='in'
+  })};
+  offerWinter();window.addEventListener('online',offerWinter);
   await pushMine(true);
   presence();presTm=setInterval(presence,60000);
   pollTm=setInterval(refreshAll,30000);

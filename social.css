@@ -195,3 +195,13 @@ html[data-anim=on] .f-aurora::before{animation:pfspin 10s linear infinite}
 .cover-preset span{font:10px var(--mono,monospace);text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cover-preset.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .cover-preset:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+
+/* FORM 2027: only the seasonal cosmetic, never the existing avatar styles. */
+.pav.f-winter2027 .av{--fw:calc(var(--s)*.027);border-color:#cfe9f3}
+.pav.f-winter2027::before{inset:-1px;border:1.5px solid #b3d5e7;box-shadow:0 0 5px #b9e8ff80;z-index:1}
+.fw27-frame-art{position:absolute;inset:-2%;width:104%;height:104%;overflow:visible;pointer-events:none;z-index:2}
+.pav.f-winter2027 .odot{z-index:3}
+html[data-anim=on] .fw27-flakes{animation:fw27-flake 3s ease-in-out infinite alternate}
+@keyframes fw27-flake{from{opacity:.45;transform:translateY(-1px)}to{opacity:1;transform:translateY(2px)}}
+@media(prefers-reduced-motion:reduce){.fw27-flakes{animation:none!important}}

@@ -36,3 +36,11 @@ La mayoría de las listas de tareas terminan en una casilla. FORM. convierte el 
 En el móvil: «Añadir a la pantalla de inicio» o «Instalar aplicación».
 
 Local: `python -m http.server 8000`. Configuración del servidor: [README.md](README.md#owner-setup-supabase).
+
+## FORM 2027
+
+FORM 2027 añade un marco de Año Nuevo y una vista de progreso renovada.
+
+## Canal de Telegram del autor
+
+[Telegram · LevLoran](https://t.me/LevLoran)
