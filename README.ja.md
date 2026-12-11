@@ -34,3 +34,11 @@
 4. タスクを追加して完了する
 
 スマホではホーム画面に追加／アプリをインストール。ローカル: `python -m http.server 8000`。サーバー設定は [README.md](README.md#owner-setup-supabase)。
+
+## FORM 2027
+
+FORM 2027では新年のプロフィールフレームと成長バランス画面を追加・改善します。
+
+## 作者のTelegramチャンネル
+
+[Telegram · LevLoran](https://t.me/LevLoran)

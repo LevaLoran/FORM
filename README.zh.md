@@ -34,3 +34,11 @@
 4. 添加任务并勾选完成
 
 手机：添加到主屏幕 / 安装应用。本地：`python -m http.server 8000`。服务端配置见 [README.md](README.md#owner-setup-supabase)。
+
+## FORM 2027
+
+FORM 2027 带来新年头像框与重新设计的成长平衡页面。
+
+## 作者的 Telegram 频道
+
+[Telegram · LevLoran](https://t.me/LevLoran)

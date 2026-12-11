@@ -1,3 +1,11 @@
+# FORM 2027 — A New Beginning
+
+- One-time authenticated seasonal gift from Formik, with an animated winter avatar frame.
+- Refined Development Balance with lighter glass surfaces, six progress segments and responsive cards.
+- Existing app themes, tasks, ranks and other screens remain unchanged.
+- Localized author Telegram links; metadata and PWA cache changes.
+- Deployment requires `supabase/form-2027.sql` before frontend publication.
+
 ## FORM 1.1.1 — Formik & profile customization fixes (2026-11-23)
 
 - Replaced FORM AI BETA chat with Formik, a non-generative local guide driven by tappable questions.

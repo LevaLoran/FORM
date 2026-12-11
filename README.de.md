@@ -34,3 +34,11 @@ To-do-Listen enden oft beim Häkchen. FORM. macht daraus einen langfristigen Cha
 4. Aufgabe anlegen und abhaken
 
 Lokal: `python -m http.server 8000`. Server-Setup: [README.md](README.md#owner-setup-supabase).
+
+## FORM 2027
+
+FORM 2027 bringt einen Neujahrs-Profilrahmen und eine überarbeitete Entwicklungsübersicht.
+
+## Telegram-Kanal des Autors
+
+[Telegram · LevLoran](https://t.me/LevLoran)
