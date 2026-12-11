@@ -1,207 +1,137 @@
-# FORM. — Shape yourself
-
 <div align="center">
-
-[![Open app](https://img.shields.io/badge/open-levaloran.github.io%2FFORM-111111?style=flat)](https://levaloran.github.io/FORM/)
-![Version](https://img.shields.io/badge/version-1.1.1--formik-2563eb?style=flat)
-![PWA](https://img.shields.io/badge/PWA-installable-5a0fc8?style=flat)
-![Languages](https://img.shields.io/badge/languages-12-22863a?style=flat)
-[![Deploy](https://github.com/LevaLoran/FORM/actions/workflows/pages.yml/badge.svg)](https://github.com/LevaLoran/FORM/actions/workflows/pages.yml)
-
-[![Stars](https://img.shields.io/github/stars/LevaLoran/FORM?style=flat&logo=github)](https://github.com/LevaLoran/FORM/stargazers)
-[![Issues](https://img.shields.io/github/issues/LevaLoran/FORM?style=flat&logo=github)](https://github.com/LevaLoran/FORM/issues)
-[![Last commit](https://img.shields.io/github/last-commit/LevaLoran/FORM?style=flat&logo=github)](https://github.com/LevaLoran/FORM/commits/main)
-
-**A minimal task tracker with RPG progression.**  
-Complete everyday tasks, earn XP, climb ranks, unlock skills — and keep the same progress on every device.
-
-[Open the app](https://levaloran.github.io/FORM/) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [中文](README.zh.md) · [日本語](README.ja.md)
-
+  <img src="https://raw.githubusercontent.com/LevaLoran/FORM/main/icon-512.png" width="100" alt="FORM logo" />
+  <h1>F O R M.</h1>
+  <p><b>S H A P E &nbsp; Y O U R S E L F</b></p>
+  <p>Your life. Your quests. Your progress.</p>
+  <p>A minimal task tracker that makes everyday progress feel like an RPG.</p>
+  <a href="https://levaloran.github.io/FORM/"><img alt="Launch FORM" src="https://img.shields.io/badge/LAUNCH-FORM-8B5CF6?style=for-the-badge" /></a>
+  <br/><br/>
+  <a href="https://github.com/LevaLoran/FORM/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/LevaLoran/FORM?style=flat-square&color=8B5CF6" /></a>
+  <img alt="PWA" src="https://img.shields.io/badge/PWA-installable-8B5CF6?style=flat-square" />
+  <img alt="Languages" src="https://img.shields.io/badge/languages-12-8B5CF6?style=flat-square" />
+  <a href="https://github.com/LevaLoran/FORM/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/LevaLoran/FORM?style=flat-square&color=8B5CF6" /></a>
+  <br/><br/>
+  <a href="README.ru.md">Русский</a> · <a href="README.uk.md">Українська</a> · <a href="README.es.md">Español</a> · <a href="README.de.md">Deutsch</a> · <a href="README.zh.md">中文</a> · <a href="README.ja.md">日本語</a>
 </div>
 
 ---
 
-## Why FORM.
+## 01 / What is FORM?
 
-Most to-do apps stop at checkboxes. FORM. turns the same daily work into a long-term character build:
+FORM is an independent project built around a simple idea: everyday progress should feel rewarding.
 
-- **Tasks** → XP and skill points
-- **Ranks** from Novice to Legend, each with its own emblem
-- **Skill tree** with four tiers per branch and cross-branch requirements
-- **Awards**, streaks, calendar heatmaps
-- **Friends**, public profiles, and **shared tasks**
+Create quests, earn XP, unlock skills, and build your own character through the things you do in real life. No complicated setup. Just you, your goals, and your progress.
 
-The UI stays quiet and readable — light and dark themes, no clutter.
+## 02 / Features
 
-## Formik — local personal guide (1.1.1)
+| | |
+| :--- | :--- |
+| **Daily quests** — Create one-off or recurring tasks and track your progress. | **XP & ranks** — Earn experience and progress through 11 ranks. |
+| **Skill tree** — Develop six skill branches, each with four tiers and six levels. | **Achievements** — Unlock awards and build streaks. |
+| **Activity tracking** — Explore your calendar, history, reports and activity heatmap. | **Shared quests** — Complete tasks with friends and split XP rewards. |
+| **Your profile** — Personalize your avatar, banner, frame, bio and pinned awards. | **Cloud sync** — Keep progress across devices, with offline support and backups. |
+| **Formik** — Get local recommendations based on your activity. | **Make it yours** — Light and dark themes, reduced motion and 12 languages. |
 
-- The former **FORM AI BETA** is now **Formik**, a simple local guide without text chat, a neural network, or API keys.
-- Ask common questions with preset buttons; see recommendations based on your own tasks and past activity, daily progress and short plans. Open the existing task editor to add ideas (you choose whether to save).
-- All guide controls and responses follow all 12 application languages. The animated SVG character remains, with a safer blink that cannot shift its eyes.
-- On mobile, drag the narrow Formik tab up or down to move it away from buttons; its expanded panel is closable.
-- Profile editor restores 8 clean gradient presets, keeps user GIF/image support and fixes faint avatar frame previews. The old square frame is retired; saved square settings display as no frame until changed.
-- Existing profile/Supabase data is preserved; no database migration or third-party AI service is required. See [Formik release notes](FORMIK_1.1.1.md).
-- Restore point: [`backup/pre-formik-1.1.1-20261123`](https://github.com/LevaLoran/FORM/tree/backup/pre-formik-1.1.1-20261123).
+## 03 / Meet Formik
 
-## Features
+Formik is a small companion that helps you find your next step. It offers preset questions, task ideas, and progress-based recommendations — without a chatbot, external AI service, or API keys.
 
-### Tasks & progress
-- One-off and daily tasks (edit or delete a daily series in one place)
-- Undo a completion the same day — XP and skill points roll back
-- Optional short completion sound
-- Up to 10 tasks per day, 5 XP each
-- 11 ranks with rising XP thresholds
-- Skill tree: 6 branches × 4 tiers × 6 levels
-- 7 awards that stay unlocked even if you reset XP
+[Read more about Formik](FORMIK_1.1.1.md)
 
-### Statistics
-- Month calendar with per-day details
-- 12-month activity heatmap
-- History, category breakdown, daily report
-- XP reset for the last 7 / 30 / 365 days (awards are kept)
+## 04 / What's new — FORM 2027
 
-### Account & data
-- Sign in with **GitHub** or **email + password**
-- Cloud sync across devices with offline queue and three-way merge
-- Server-side backups and restore from Profile
-- Export / import JSON
-- Avatar of any size (preview on device, original in private storage)
+- A seasonal profile frame.
+- Refined Development Balance.
 
-### Social
-- Permanent **FORM ID** (`FORM#483921`)
-- Friends, requests, online status, blocks
-- Customizable public profile (banner, frame, bio, links, pinned awards)
-- Privacy controls for profile, invites, and shared-task visibility
-- **Shared tasks** with friends: invite, track progress, split the XP reward
+[View the full changelog](CHANGELOG.md)
 
-### Interface
-- Bottom nav (Home, Stats, Friends, Profile) + top chips for the rest
-- Mini progress bar (rank + quick “new task”)
-- 12 UI languages
-- Light / dark theme, optional reduced motion
+## 05 / Get started
 
-## How progress works
+1. [Open FORM](https://levaloran.github.io/FORM/).
+2. Choose your language and sign in with GitHub or email.
+3. Create your first task and start earning XP.
 
-| Rule | Detail |
-| --- | --- |
-| XP | 5 per completed task |
+FORM is a progressive web app (PWA). Use it in your browser or install it on your device through your browser's install or Add to Home Screen option.
+
+## 06 / How progress works
+
+| Mechanic | Details |
+| :--- | :--- |
+| XP | 5 XP per completed task |
 | Daily limit | 10 tasks |
-| Ranks | 11 steps; thresholds live in `app.js` (`rankThresholds`) |
-| Skills | Each completion adds a point to the task’s branch |
-| Streak | Consecutive days with at least one completion |
-| Awards | Never revoked by undo or XP reset |
+| Ranks | 11 ranks, from Novice to Legend |
+| Skills | Points earned in the task's skill branch |
+| Streaks | Consecutive days with at least one completed task |
+| Awards | Remain unlocked after undo or XP reset |
 
-## Quick start (users)
+Same-day completions can be undone to roll back XP and skill points. Progress can be exported and imported as JSON. Profile privacy controls cover public profiles, invitations and shared-task visibility.
 
-1. Open **[https://levaloran.github.io/FORM/](https://levaloran.github.io/FORM/)**
-2. Choose a language
-3. Sign in with GitHub or create an email account
-4. Add a task, mark it done, watch XP and skills grow
+## 07 / For developers
 
-On a phone: **Add to Home Screen** (iOS) or **Install app** (Android / Chrome).
+**Stack:** HTML · CSS · JavaScript · Supabase · GitHub Pages · Service Worker
 
-## Run locally
+<details>
+<summary><b>Run locally</b></summary>
 
 ```bash
+git clone https://github.com/LevaLoran/FORM.git
+cd FORM
 python -m http.server 8000
 ```
 
-Open `http://localhost:8000`. Service worker and `crypto.randomUUID` need HTTPS or `localhost`.
+Open `http://localhost:8000`. The service worker and `crypto.randomUUID` require HTTPS or localhost. No build step or npm dependencies are required.
 
-For sign-in and sync, put your public Supabase keys in `config.js` (see [Owner setup](#owner-setup-supabase)).
+</details>
 
-## Owner setup (Supabase)
+<details>
+<summary><b>Configure Supabase</b></summary>
 
-One-time configuration by the project owner. **Never** put `service_role` or OAuth client secrets in the repo.
+1. Create a Supabase project and run `supabase/setup.sql` in its SQL Editor.
+2. Configure Authentication Site URL and Redirect URLs for the deployed site and localhost.
+3. Enable Email and optionally GitHub authentication.
+4. Configure public `SUPABASE_URL` and `SUPABASE_ANON_KEY` repository variables or `config.js`.
+5. Configure custom SMTP for production email delivery.
 
-1. Create a project on [supabase.com](https://supabase.com).
-2. **SQL Editor** → run `supabase/setup.sql` (safe to re-run).
-3. **Authentication → URL Configuration** → Site URL and Redirect URLs = your Pages URL (and `http://localhost:8000/` for dev).
-4. Enable **Email** (and optionally **GitHub**) under Providers.
-5. Set repository variables `SUPABASE_URL` and `SUPABASE_ANON_KEY`, or write them into `config.js`.
-6. For real users, configure custom SMTP under Authentication → Emails (built-in mail is test-only).
+Never commit a service-role key or OAuth client secret. Cloud access is governed by database RLS policies; review the setup before deploying for real users.
 
-File size limits are controlled by the Supabase project (free tier ≈ 50 MB per file). The app does not add its own upload cap.
+</details>
 
-## Project layout
+<details>
+<summary><b>Project structure</b></summary>
 
-```
-.
-├── index.html           screens & shell
-├── style.css            themes & base UI
-├── app.js               state, tasks, ranks, skills, storage
-├── extras.js            calendar, avatars, sound, effects
-├── settings.js          settings & XP reset
-├── social.js / .css     FORM ID, friends, profiles, privacy
-├── shared-tasks.js/.css shared tasks with friends
-├── ui.js / ui.css       chips, mini bar, ASCII accents
-├── auth.js              sign-in / sign-up
-├── sync.js              cloud sync & merge
-├── upload.js            resumable photo uploads (TUS)
-├── i18n.js + lang-data.js  12 languages
-├── config.js            public Supabase config
-├── sw.js                offline cache
-├── supabase/setup.sql   tables, RLS, storage
-└── CHANGELOG.md
-```
-
-## Translations
-
-Source language is **Russian** (dictionary keys are Russian strings). Fallback chain: selected language → English → Russian.
-
-| Code | Language |
+| File | Purpose |
 | --- | --- |
-| `ru` | Русский |
-| `en` | English |
-| `es` | Español |
-| `de` | Deutsch |
-| `fr` | Français |
-| `it` | Italiano |
-| `pt` | Português |
-| `pl` | Polski |
-| `tr` | Türkçe |
-| `uk` | Українська |
-| `zh` | 中文 |
-| `ja` | 日本語 |
+| `index.html`, `style.css` | Interface and themes |
+| `app.js`, `extras.js` | Tasks, ranks, skills and activity |
+| `settings.js`, `ui.js`, `ui.css` | Settings and UI |
+| `social.js`, `social.css` | Friends, profiles and privacy |
+| `shared-tasks.js`, `shared-tasks.css` | Shared quests |
+| `auth.js`, `sync.js`, `upload.js` | Authentication, sync and uploads |
+| `i18n.js`, `lang-data.js` | Translations |
+| `config.js`, `supabase/setup.sql` | Cloud configuration and database |
+| `sw.js` | Offline cache |
 
-To add a language: extend `LANGS` in `i18n.js` and add `window.FORM_I18N.xx = { ... }` in `lang-data.js`.
+When modifying cached assets, bump `CACHE` in `sw.js`. New UI strings should be added to all language dictionaries. The translation fallback chain is selected language → English → Russian.
 
-## Limits & notes
+</details>
 
-- The site is static. Sign-in UI is not security by itself — **RLS policies** in `setup.sql` protect cloud data.
-- Simultaneous edits of the *same* task on two devices: last successful sync wins; completions are not lost.
-- Import merges with the cloud; use **Backups** in Profile to roll back.
-- GIF avatars/banners are size-capped; large animations need Storage later.
+## 08 / Feedback & support
 
-## Contributing
+FORM is an independent project. Feedback, ideas and bug reports are always welcome.
 
-Found a bug or have an idea? Open an [Issue](https://github.com/LevaLoran/FORM/issues) with steps, expected vs actual result, device, and browser.
+- [Report a bug or suggest a feature](https://github.com/LevaLoran/FORM/issues)
+- [Follow development on Telegram](https://t.me/LevLoran)
+- [View the changelog](CHANGELOG.md)
 
-When changing code:
-
-1. No build step and no npm dependencies — keep it that way.
-2. Bump `CACHE` in `sw.js` whenever cached assets change.
-3. Add new UI strings to **all** dictionaries in `lang-data.js`.
+If you enjoy FORM, consider leaving a star on GitHub.
 
 ## License
 
-License is not declared yet. Contact the maintainer before redistributing.
+No license has been declared yet. Contact the maintainer before redistributing the code.
 
-## Docs in other languages
+---
 
-- [Русский](README.ru.md)
-- [Українська](README.uk.md)
-- [Español](README.es.md)
-- [Deutsch](README.de.md)
-- [中文](README.zh.md)
-- [日本語](README.ja.md)
-
-Full version history: [CHANGELOG.md](CHANGELOG.md).
-
-## FORM 2027
-
-FORM 2027 introduces a seasonal profile frame and a refined Development Balance; the rest of the interface is unchanged.
-
-## Author’s Telegram channel
-
-[Telegram · LevLoran](https://t.me/LevLoran)
+<div align="center">
+  <b>FORM. — SHAPE YOURSELF</b><br/>
+  <sub>Made by <a href="https://github.com/LevaLoran">Loran</a>.</sub>
+</div>
